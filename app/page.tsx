@@ -87,7 +87,7 @@ export default function Home() {
     setPhotos(old => { const arr = [...old]; [arr[index], arr[target]] = [arr[target], arr[index]]; return arr; });
   }
 
-  function exportPdf() { window.print(); }
+  function exportPdf() { window.print(); }\n\n  function pagePhotos(page: Page) { return page.photoIds.map(id => photos.find(photo => photo.id === id)).filter(Boolean) as Photo[]; }
 
   return (
     <main className={`studio ${theme.className}`}>
@@ -167,6 +167,24 @@ export default function Home() {
         {showSettings && <div className="editor-fields"><label>PAGE HEADING<input value={current.title} onChange={e => updatePage({title:e.target.value})}/></label><label>CAPTION / TEXT<input value={current.copy} onChange={e => updatePage({copy:e.target.value})}/></label></div>}
       </section>}
 
+      <div className="print-book" aria-hidden="true">
+        {pages.map((page, index) => {
+          const images = pagePhotos(page);
+          return <article className={`print-page layout-${page.layout}`} key={page.id} style={{ "--paper":theme.paper, "--ink":theme.ink, "--accent":theme.accent } as React.CSSProperties}>
+            <div className="page-running"><span>CUT / PASTE — 001</span><span>{theme.name}</span></div>
+            {index === 0 ? <div className="cover-content">
+              <div className="cover-kicker">A PERSONAL COLLECTION / 2026</div><h2>{zineTitle || "UNTITLED"}</h2>
+              <div className="cover-image">{images[0] ? <img src={images[0].url} alt=""/> : <div className="empty-art">YOUR IMAGE GOES HERE</div>}</div>
+              <p>{subtitle}</p><div className="cover-stamp">ISSUE<br/>NO. 001</div>
+            </div> : <div className="spread-content">
+              <div className="page-number">{String(index+1).padStart(2,"0")} — NOTES FROM THE EVERYDAY</div>
+              <h2>{page.title}</h2>
+              <div className="page-images">{images.length ? images.map(photo => <figure className="page-photo" key={photo.id}><img src={photo.url} alt=""/><figcaption>{photo.caption}</figcaption></figure>) : <div className="empty-art empty-small">A PAUSE BETWEEN PICTURES</div>}</div>
+              <p className="page-copy">{page.copy}</p><div className="page-footer"><span>COLLECTED FRAGMENTS</span><span>{String(index+1).padStart(2,"0")}</span></div>
+            </div>}
+          </article>;
+        })}
+      </div>
       <footer className="footer"><span>✳ CUT / PASTE STUDIO</span><span>MADE OF IMAGES, INK & A LITTLE CHAOS.</span><span>2026 — VOL. 001</span></footer>
     </main>
   );
