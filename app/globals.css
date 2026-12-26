@@ -109,3 +109,18 @@ button{cursor:pointer}
 .flip-reader.is-fullscreen .flip-reader-top,.flip-reader.is-fullscreen .flip-reader-foot{max-width:1100px;width:100%;margin-left:auto;margin-right:auto}
 @media(max-width:680px){.flip-reader{padding:12px 8px}.flip-reader-top{font-size:6px}.flip-reader-top span:last-child{display:none}.flip-stage{min-height:0;padding:20px 0}.flip-controls{gap:10px}.flip-progress>div{width:65px}.flip-reader-foot{font-size:6px}.flip-paper{padding:17px 15px 16px}.paper-cover h1{font-size:34px}.paper-inner h2{font-size:27px}}
 @media print{.flip-reader{display:none!important}}
+
+/* Focused reading mode: the generated zine becomes the whole experience */
+.reading-mode{min-height:100vh;padding-bottom:24px;background:#dcd6ca}
+.reading-mode .topbar{max-width:1240px;margin:0 auto}
+.reading-mode .top-meta{display:none}
+.reading-mode .workspace{display:block;max-width:1240px;margin:0 auto;padding-top:18px}
+.reading-mode .preview-area{width:100%;max-width:1120px;margin:0 auto}
+.reading-mode .preview-topline{display:none}
+.reading-mode .flip-reader{min-height:calc(100vh - 120px);display:flex;flex-direction:column;justify-content:center;background:transparent;border:0;padding:14px 12px}
+.reading-mode .flip-stage{flex:1;min-height:0}
+.reading-mode .flip-reader-top,.reading-mode .flip-reader-foot{max-width:1040px;width:100%;margin-left:auto;margin-right:auto}
+.reading-mode .flip-controls{padding:12px 0}
+.reading-mode .zine-flipbook{filter:drop-shadow(0 18px 22px #211c1626)}
+.top-actions{display:flex;gap:8px;align-items:center}
+@media(max-width:680px){.reading-mode{padding:0 10px 14px}.reading-mode .topbar{height:54px}.reading-mode .workspace{padding-top:8px}.reading-mode .flip-reader{min-height:calc(100svh - 70px);padding:8px 2px}.reading-mode .flip-stage{padding:8px 0}.reading-mode .flip-reader-top{font-size:6px}.reading-mode .flip-reader-foot{font-size:6px}}
