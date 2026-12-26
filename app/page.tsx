@@ -1,6 +1,6 @@
 "use client";
 
-import { ChangeEvent, useMemo, useRef, useState } from "react";
+import { ChangeEvent, useMemo, useRef, useState } from "react";\nimport dynamic from "next/dynamic";\n\nconst FlipBook = dynamic(() => import("./components/FlipBook"), { ssr: false, loading: () => <div className="book-loading">PREPARING YOUR EDITION… ✳</div> });
 import { ArrowLeft, ArrowRight, Download, ImagePlus, Shuffle, Sparkles, Trash2, Type, X, Lock, Unlock, BookOpen, Plus, ChevronUp, ChevronDown } from "lucide-react";
 
 type Photo = { id: string; url: string; name: string; caption: string };
@@ -133,33 +133,9 @@ export default function Home() {
 
         <section className="preview-area">
           <div className="preview-topline"><span>THE READING ROOM</span><span>{pages.length ? `PAGE ${String(active+1).padStart(2,"0")} / ${String(pages.length).padStart(2,"0")}` : "WAITING FOR MATERIAL"}</span></div>
-          <div className="book-stage">
-            <div className="tape tape-one">✳ CUT & KEEP</div>
-            {pages.length && current ? <article className={`zine-page layout-${current.layout}`} key={current.id} style={{ "--paper":theme.paper, "--ink":theme.ink, "--accent":theme.accent } as React.CSSProperties}>
-              <div className="page-grain"/>
-              <div className="page-running"><span>CUT / PASTE — 001</span><span>{theme.name}</span></div>
-              {active === 0 ? <div className="cover-content">
-                <div className="cover-kicker">A PERSONAL COLLECTION / 2026</div>
-                <h2>{zineTitle || "UNTITLED"}</h2>
-                <div className="cover-image">{currentPhotos[0] ? <img src={currentPhotos[0].url} alt="Cover"/> : <div className="empty-art"><span>YOUR<br/>IMAGE<br/>GOES HERE</span>✳</div>}</div>
-                <p>{subtitle}</p><div className="cover-stamp">ISSUE<br/>NO. 001</div>
-              </div> : <div className="spread-content">
-                <div className="page-number">{String(active+1).padStart(2,"0")} <span>—</span> NOTES FROM THE EVERYDAY</div>
-                <h2 contentEditable suppressContentEditableWarning onBlur={e => updatePage({title:e.currentTarget.innerText})}>{current.title}</h2>
-                <div className="page-images">{currentPhotos.length ? currentPhotos.map((p,i) => <figure key={p.id} className={`page-photo photo-${i}`}><img src={p.url} alt={p.name}/><figcaption>{p.caption}</figcaption></figure>) : <div className="empty-art empty-small">A PAUSE<br/>BETWEEN<br/>PICTURES ✳</div>}</div>
-                <p className="page-copy" contentEditable suppressContentEditableWarning onBlur={e => updatePage({copy:e.currentTarget.innerText})}>{current.copy}</p>
-                <div className="page-footer"><span>COLLECTED FRAGMENTS</span><span>{String(active+1).padStart(2,"0")}</span></div>
-              </div>}
-              <div className="page-edge"/>
-            </article> : <div className="empty-book"><div className="empty-star">✳</div><h2>THE PAGE IS<br/><em>YOURS</em> TO MAKE.</h2><p>Upload a handful of images<br/>to begin your first edition.</p><button onClick={() => inputRef.current?.click()}>ADD YOUR FIRST IMAGES <ArrowRight size={14}/></button></div>}
-            <div className="tape tape-two">PRINT IS NOT DEAD</div>
-          </div>
-          <div className="reader-controls">
-            <button className="round-control" disabled={!pages.length || active===0} onClick={() => setActive(a => Math.max(0,a-1))}><ArrowLeft size={17}/></button>
-            <div className="page-dots">{pages.map((p,i) => <button key={p.id} aria-label={`Go to page ${i+1}`} onClick={() => setActive(i)} className={i===active ? "active" : ""}/>)}</div>
-            <button className="round-control" disabled={!pages.length || active===pages.length-1} onClick={() => setActive(a => Math.min(pages.length-1,a+1))}><ArrowRight size={17}/></button>
-          </div>
-          <div className="reader-bottom"><span>← FLIP THROUGH YOUR EDITION →</span><span>DESIGNED TO BE A LITTLE IMPERFECT.</span></div>
+          {pages.length > 0 ? <FlipBook pages={pages} photos={photos} theme={theme} title={zineTitle} subtitle={subtitle} onPageChange={setActive}/> : <div className="book-stage">
+            <div className="empty-book"><div className="empty-star">✳</div><h2>THE PAGE IS<br/><em>YOURS</em> TO MAKE.</h2><p>Upload a handful of images<br/>to begin your first edition.</p><button onClick={() => inputRef.current?.click()}>ADD YOUR FIRST IMAGES <ArrowRight size={14}/></button></div>
+          </div>}
         </section>
       </div>
 
