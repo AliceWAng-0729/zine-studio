@@ -2,9 +2,9 @@
 
 import { ChangeEvent, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { ArrowLeft, ArrowRight, Download, ImagePlus, Shuffle, Sparkles, Trash2, Type, X, Lock, Unlock, BookOpen, Plus, ChevronUp, ChevronDown } from "lucide-react";
 
 const FlipBook = dynamic(() => import("./components/FlipBook"), { ssr: false, loading: () => <div className="book-loading">PREPARING YOUR EDITION… ✳</div> });
-import { ArrowLeft, ArrowRight, Download, ImagePlus, Shuffle, Sparkles, Trash2, Type, X, Lock, Unlock, BookOpen, Plus, ChevronUp, ChevronDown } from "lucide-react";
 
 type Photo = { id: string; url: string; name: string; caption: string };
 type Theme = { id: string; name: string; note: string; className: string; ink: string; paper: string; accent: string };
