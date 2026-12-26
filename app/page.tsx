@@ -31,8 +31,7 @@ function makePages(photos: Photo[], count: number, previous: Page[] = []): Page[
       id: old?.id ?? `page-${i}-${Math.random().toString(36).slice(2,7)}`,
       photoIds: [first?.id, second?.id].filter(Boolean) as string[],
       layout: Math.floor(Math.random() * 6),
-      title: i === 0 ? "A LITTLE
-PHOTO ZINE" : ["FIELD NOTES", "AFTERIMAGE", "LOOSE ENDS", "THE IN-BETWEEN", "SIDE QUEST"][i % 5],
+      title: i === 0 ? "A LITTLE PHOTO ZINE" : ["FIELD NOTES", "AFTERIMAGE", "LOOSE ENDS", "THE IN-BETWEEN", "SIDE QUEST"][i % 5],
       copy: starterCopy[i % starterCopy.length],
       locked: false,
     };
