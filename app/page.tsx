@@ -48,7 +48,7 @@ export default function Home() {
   const [active, setActive] = useState(0);
   const [zineTitle, setZineTitle] = useState("Things we kept");
   const [subtitle, setSubtitle] = useState("A visual field guide · issue no. 001");
-  const [showSettings, setShowSettings] = useState(true);
+  const [showSettings, setShowSettings] = useState(true);\n  const [readingMode, setReadingMode] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const theme = themes.find(t => t.id === themeId) ?? themes[2];
   const current = pages[active];
@@ -95,14 +95,14 @@ export default function Home() {
   function exportPdf() { window.print(); }\n\n  function pagePhotos(page: Page) { return page.photoIds.map(id => photos.find(photo => photo.id === id)).filter(Boolean) as Photo[]; }
 
   return (
-    <main className={`studio ${theme.className}`}>
+    <main className={`studio ${theme.className} ${readingMode ? "reading-mode" : ""}`}>
       <header className="topbar">
         <a className="brand" href="#"><span className="brand-mark">✳</span><span>CUT <i>/</i> PASTE</span></a>
         <div className="top-meta"><span className="live-dot" /> AN EXPERIMENTAL ZINE MAKER <span className="top-divider">/</span> VOL. 001</div>
-        <button className="export-btn" onClick={exportPdf}><Download size={15}/> EXPORT / PRINT</button>
+        <div className="top-actions">{readingMode && <button className="export-btn" onClick={() => setReadingMode(false)}>← BACK TO EDIT</button>}<button className="export-btn" onClick={exportPdf}><Download size={15}/> EXPORT / PRINT</button></div>
       </header>
 
-      <section className="intro">
+      {!readingMode && <section className="intro">
         <div className="eyebrow">YOUR IMAGES, REIMAGINED <span>✳</span> MADE BY YOU</div>
         <h1>Make a little<br/><em>noise</em> on paper.</h1>
         <p className="intro-copy">A tiny publishing playground. Bring your images, break the grid,<br className="desktop-break"/> shuffle the pages. Make something worth keeping.</p>
@@ -110,7 +110,7 @@ export default function Home() {
       </section>
 
       <div className="workspace">
-        <aside className="toolbox">
+        {!readingMode && <aside className="toolbox">
           <div className="panel-heading"><span>01 / MATERIALS</span><span className="count">{photos.length.toString().padStart(2,"0")} FILES</span></div>
           <button className="upload-zone" onClick={() => inputRef.current?.click()} onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); addImageFiles(Array.from(e.dataTransfer.files)); }}>
             <span className="upload-icon"><ImagePlus size={21}/></span>
@@ -130,7 +130,7 @@ export default function Home() {
           <div className="panel-heading style-heading"><span>03 / PUBLICATION</span><span className="count">THE DETAILS</span></div>
           <label className="field-label">ZINE TITLE<input value={zineTitle} onChange={e => setZineTitle(e.target.value)} placeholder="Give it a name"/></label>
           <label className="field-label">EDITION NOTE<input value={subtitle} onChange={e => setSubtitle(e.target.value)} placeholder="Issue, date, place..."/></label>
-          <button className="generate-btn" onClick={generate}><Shuffle size={16}/> SHUFFLE MY ZINE <Sparkles size={15}/></button>
+          <button className="generate-btn" onClick={generate}><Shuffle size={16}/> GENERATE & READ <Sparkles size={15}/></button>
           <p className="privacy-note">↳ Images stay in this browser. Nothing is uploaded.</p>
         </aside>
 
@@ -142,7 +142,7 @@ export default function Home() {
         </section>
       </div>
 
-      {pages.length > 0 && current && <section className="page-editor">
+      {!readingMode && pages.length > 0 && current && <section className="page-editor">
         <div><span className="editor-kicker">PAGE CONTROL / {String(active+1).padStart(2,"0")}</span><h3>Make it <em>yours.</em></h3><p>Lock a page to keep it safe while shuffling the rest.</p></div>
         <div className="editor-actions"><button onClick={() => updatePage({locked:!current.locked})} className={current.locked ? "locked" : ""}>{current.locked ? <Lock size={15}/> : <Unlock size={15}/>} {current.locked ? "PAGE LOCKED" : "LOCK THIS PAGE"}</button><button onClick={() => { const next = [...pages]; next[active] = {...current, layout:(current.layout+1)%6}; setPages(next); }}><Shuffle size={15}/> REMIX LAYOUT</button><button onClick={() => setShowSettings(v => !v)}><Type size={15}/> {showSettings ? "HIDE" : "SHOW"} PAGE TOOLS</button></div>
         {showSettings && <div className="editor-fields"><label>PAGE HEADING<input value={current.title} onChange={e => updatePage({title:e.target.value})}/></label><label>CAPTION / TEXT<input value={current.copy} onChange={e => updatePage({copy:e.target.value})}/></label></div>}
@@ -166,7 +166,7 @@ export default function Home() {
           </article>;
         })}
       </div>
-      <footer className="footer"><span>✳ CUT / PASTE STUDIO</span><span>MADE OF IMAGES, INK & A LITTLE CHAOS.</span><span>2026 — VOL. 001</span></footer>
+      {!readingMode && <footer className="footer"><span>✳ CUT / PASTE STUDIO</span><span>MADE OF IMAGES, INK & A LITTLE CHAOS.</span><span>2026 — VOL. 001</span></footer>
     </main>
   );
 }
