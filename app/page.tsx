@@ -48,7 +48,8 @@ export default function Home() {
   const [active, setActive] = useState(0);
   const [zineTitle, setZineTitle] = useState("Things we kept");
   const [subtitle, setSubtitle] = useState("A visual field guide · issue no. 001");
-  const [showSettings, setShowSettings] = useState(true);\n  const [readingMode, setReadingMode] = useState(false);
+  const [showSettings, setShowSettings] = useState(true);
+  const [readingMode, setReadingMode] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const theme = themes.find(t => t.id === themeId) ?? themes[2];
   const current = pages[active];
@@ -72,6 +73,7 @@ export default function Home() {
   function generate() {
     setPages(old => makePages(photos, old.length || Math.max(8, Math.min(16, photos.length + 4)), old));
     setActive(0);
+    setReadingMode(true);
   }
 
   function updatePage(patch: Partial<Page>) {
@@ -107,7 +109,7 @@ export default function Home() {
         <h1>Make a little<br/><em>noise</em> on paper.</h1>
         <p className="intro-copy">A tiny publishing playground. Bring your images, break the grid,<br className="desktop-break"/> shuffle the pages. Make something worth keeping.</p>
         <div className="scribble">NO RULES<br/>JUST RHYTHM ↘</div>
-      </section>
+      </section>}
 
       <div className="workspace">
         {!readingMode && <aside className="toolbox">
@@ -132,7 +134,7 @@ export default function Home() {
           <label className="field-label">EDITION NOTE<input value={subtitle} onChange={e => setSubtitle(e.target.value)} placeholder="Issue, date, place..."/></label>
           <button className="generate-btn" onClick={generate}><Shuffle size={16}/> GENERATE & READ <Sparkles size={15}/></button>
           <p className="privacy-note">↳ Images stay in this browser. Nothing is uploaded.</p>
-        </aside>
+        </aside>}
 
         <section className="preview-area">
           <div className="preview-topline"><span>THE READING ROOM</span><span>{pages.length ? `PAGE ${String(active+1).padStart(2,"0")} / ${String(pages.length).padStart(2,"0")}` : "WAITING FOR MATERIAL"}</span></div>
@@ -166,7 +168,7 @@ export default function Home() {
           </article>;
         })}
       </div>
-      {!readingMode && <footer className="footer"><span>✳ CUT / PASTE STUDIO</span><span>MADE OF IMAGES, INK & A LITTLE CHAOS.</span><span>2026 — VOL. 001</span></footer>
+      {!readingMode && <footer className="footer"><span>✳ CUT / PASTE STUDIO</span><span>MADE OF IMAGES, INK & A LITTLE CHAOS.</span><span>2026 — VOL. 001</span></footer>}
     </main>
   );
 }
