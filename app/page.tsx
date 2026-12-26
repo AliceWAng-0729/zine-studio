@@ -1,6 +1,9 @@
 "use client";
 
-import { ChangeEvent, useMemo, useRef, useState } from "react";\nimport dynamic from "next/dynamic";\n\nconst FlipBook = dynamic(() => import("./components/FlipBook"), { ssr: false, loading: () => <div className="book-loading">PREPARING YOUR EDITION… ✳</div> });
+import { ChangeEvent, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+
+const FlipBook = dynamic(() => import("./components/FlipBook"), { ssr: false, loading: () => <div className="book-loading">PREPARING YOUR EDITION… ✳</div> });
 import { ArrowLeft, ArrowRight, Download, ImagePlus, Shuffle, Sparkles, Trash2, Type, X, Lock, Unlock, BookOpen, Plus, ChevronUp, ChevronDown } from "lucide-react";
 
 type Photo = { id: string; url: string; name: string; caption: string };
