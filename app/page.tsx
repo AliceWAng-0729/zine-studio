@@ -51,15 +51,18 @@ export default function Home() {
   const current = pages[active];
   const currentPhotos = useMemo(() => current ? current.photoIds.map(id => photos.find(p => p.id === id)).filter(Boolean) as Photo[] : [], [current, photos]);
 
-  function addFiles(e: ChangeEvent<HTMLInputElement>) {
-    const incoming = Array.from(e.target.files ?? []).filter(f => f.type.startsWith("image/"));
-    const next = incoming.map(file => ({ id: `img-${Date.now()}-${Math.random().toString(36).slice(2)}`, url: URL.createObjectURL(file), name: file.name, caption: file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ") }));
-    setPhotos(old => {
-      const combined = [...old, ...next];
-      setPages(existing => existing.length ? makePages(combined, existing.length, existing) : makePages(combined, Math.max(8, Math.min(16, combined.length + 4))));
-      return combined;
-    });
+  function addImageFiles(incoming: File[]) {
+    const accepted = incoming.filter(file => file.type.startsWith("image/"));
+    if (!accepted.length) return;
+    const next = accepted.map(file => ({ id: `img-${Date.now()}-${Math.random().toString(36).slice(2)}`, url: URL.createObjectURL(file), name: file.name, caption: file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ") }));
+    const combined = [...photos, ...next];
+    setPhotos(combined);
+    setPages(existing => existing.length ? makePages(combined, existing.length, existing) : makePages(combined, Math.max(8, Math.min(16, combined.length + 4))));
     setActive(0);
+  }
+
+  function addFiles(e: ChangeEvent<HTMLInputElement>) {
+    addImageFiles(Array.from(e.target.files ?? []));
     e.target.value = "";
   }
 
@@ -106,7 +109,7 @@ export default function Home() {
       <div className="workspace">
         <aside className="toolbox">
           <div className="panel-heading"><span>01 / MATERIALS</span><span className="count">{photos.length.toString().padStart(2,"0")} FILES</span></div>
-          <button className="upload-zone" onClick={() => inputRef.current?.click()}>
+          <button className="upload-zone" onClick={() => inputRef.current?.click()} onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); addImageFiles(Array.from(e.dataTransfer.files)); }}>
             <span className="upload-icon"><ImagePlus size={21}/></span>
             <strong>Drop your images here</strong>
             <small>or click to browse · JPG, PNG, WEBP</small>
