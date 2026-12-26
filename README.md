@@ -1,30 +1,31 @@
 # CUT / PASTE — Zine Studio
 
-An experimental browser-based photo zine maker. Upload images, choose an art direction, shuffle layouts, edit page text, lock favourite pages, and print to PDF.
+A small, browser-only digital zine maker hosted with GitHub Pages.
 
-## Local development
+## Open the live site
 
-```bash
-npm install
-npm run dev
-```
+https://alicewang-0729.github.io/zine-studio/
 
-Open http://localhost:3000.
+## Publish with GitHub Pages
 
-## Deploy to Vercel
+The live site is the root `index.html` file. In repository Settings → Pages, choose:
 
-1. Import this GitHub repository into Vercel.
-2. Keep the framework preset as Next.js.
-3. Use the default build command (`next build`) and output settings.
-4. Deploy.
+- Source: Deploy from a branch
+- Branch: `main`
+- Folder: `/ (root)`
 
-No API key or server-side image upload is required for the MVP. Images are held as local browser object URLs and are not sent to a server. Use the browser's Print dialog and choose Save as PDF to export.
+GitHub Pages publishes updates from the root `index.html` after commits to `main`. No Vercel project, build command, API key, or server is required.
 
-## MVP notes
+## Use
 
-- Eight visual directions: Pop, Punk Xerox, Risograph, Swiss, Scrapbook, Brutalist, Photo Diary, Retro Print.
-- Upload images locally; shuffle generated page compositions.
-- Page heading and copy are editable; pages can be locked while shuffling.
-- Responsive editor and print stylesheet.
+1. Upload or drag in a group of photos.
+2. Choose one of the eight art directions.
+3. Add a title and edition note.
+4. Select Generate & Read to create a randomized multi-page zine.
+5. Turn pages with the arrows, a horizontal drag, or touch swipe. Use fullscreen for a focused reading view.
 
-Next iterations: drag-and-drop sorting, true page-turn animation, richer per-page image placement controls, print-ready bleed/crop marks, and optional AI-assisted image sequencing/copywriting.
+Images stay in the browser as local object URLs; they are not uploaded to a server.
+
+## Layout system
+
+Each generated page randomly selects from eight composition families: hero photo, paired photos, film strip, layered scrapbook, ticket/ephemera, diary note, botanical collage, and pop-art collage. Decorative components include washi tape, paper scraps, journaling cards, tickets, stamps, stickers, labels, and doodle marks.
