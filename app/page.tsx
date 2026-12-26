@@ -94,7 +94,9 @@ export default function Home() {
     setPhotos(old => { const arr = [...old]; [arr[index], arr[target]] = [arr[target], arr[index]]; return arr; });
   }
 
-  function exportPdf() { window.print(); }\n\n  function pagePhotos(page: Page) { return page.photoIds.map(id => photos.find(photo => photo.id === id)).filter(Boolean) as Photo[]; }
+  function exportPdf() { window.print(); }
+
+  function pagePhotos(page: Page) { return page.photoIds.map(id => photos.find(photo => photo.id === id)).filter(Boolean) as Photo[]; }
 
   return (
     <main className={`studio ${theme.className} ${readingMode ? "reading-mode" : ""}`}>
