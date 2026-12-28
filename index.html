@@ -58,7 +58,7 @@ function channelDots(angle,spacing,ink,kind,phase,maxRadius,offsetX,offsetY){
 c.save();c.translate(w/2,h/2);c.rotate(angle*Math.PI/180);c.translate(-w/2,-h/2);c.fillStyle=ink;c.globalCompositeOperation='multiply';
 var extent=Math.sqrt(w*w+h*h)/2;
 for(var gy=-extent;gy<extent;gy+=spacing)for(var gx=-extent;gx<extent;gx+=spacing){
-var x=gx+w/2,y=gy+h/2,sx=x*Math.cos(-angle*Math.PI/180)-y*Math.sin(-angle*Math.PI/180)+w/2,sy=x*Math.sin(-angle*Math.PI/180)+y*Math.cos(-angle*Math.PI/180)+h/2;
+var x=gx+w/2,y=gy+h/2,radAngle=angle*Math.PI/180,dx=x-w/2,dy=y-h/2,sx=dx*Math.cos(radAngle)+dy*Math.sin(radAngle)+w/2,sy=-dx*Math.sin(radAngle)+dy*Math.cos(radAngle)+h/2;
 var rgb=sample(sx,sy),r=rgb[0],g=rgb[1],b=rgb[2],k=1-Math.max(r,g,b),ci=1-r,mi=1-g,yi=1-b,amount=kind==='k'?k:kind==='c'?(ci-k)/(1-k||1):kind==='m'?(mi-k)/(1-k||1):kind==='y'?(yi-k)/(1-k||1):kind==='l'?1-(.299*r+.587*g+.114*b):kind==='r'?1-r:kind==='g'?1-g:1-b;
 amount=Math.max(0,Math.min(1,amount));var variation=.94+rand(gx,gy,phase)*.12;var radius=Math.pow(amount,.9)*maxRadius*variation;
 if(radius<.16)continue;
